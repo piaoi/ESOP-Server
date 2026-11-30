@@ -10,11 +10,11 @@ public class OracleConnectionTest {
     // =============================
     private static final String URL =
             "jdbc:oracle:thin:@(DESCRIPTION=" +
-                    "(ADDRESS=(PROTOCOL=TCP)(HOST=192.168.88.5)(PORT=1521))" +
+                    "(ADDRESS=(PROTOCOL=TCP)(HOST=192.168. . )(PORT=1521))" +
                     "(CONNECT_DATA=(SERVICE_NAME=orcl)))";
 
-    private static final String USER = "test1";  // 改成你的用户名
-    private static final String PASSWORD = "test1";  // 改成你的密码
+    private static final String USER = " ";  // 改成你的用户名
+    private static final String PASSWORD = " ";  // 改成你的密码
 
     // 最大重试次数
     private static final int MAX_RETRY = 5;
