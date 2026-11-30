@@ -43,7 +43,7 @@ esopkill       强制杀死（不等待，数据库连接可能残留，慎用�
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
   ss -tn | grep 11982                        查看 TCP 发送连接
-  nc -zv 192.168.88.89 11982                 测试 TCP 目标是否可达
+  nc -zv 192.168. .  11982                 测试 TCP 目标是否可达
   tail -f /opt/esop/logs/$(date +%F)/log_1.log | grep "发送"    跟踪发送日志
 
   # MO_QUEUE 状态查询（需 SQL 客户端）
@@ -93,7 +93,7 @@ esopkill       强制杀死（不等待，数据库连接可能残留，慎用�
 
 场景 1：服务启动失败
   → 查看日志: tail -50 /opt/esop/logs/$(date +%F)/log_1.log
-  → 检查 Oracle: nc -zv 192.168.88.5 1521
+  → 检查 Oracle: nc -zv 192.168. .  1521
   → 检查 JAR: ls -l /opt/esop/ESOP.jar
 
 场景 2：数据库连接占满
@@ -102,12 +102,12 @@ esopkill       强制杀死（不等待，数据库连接可能残留，慎用�
   → 已无进程但连接残留 → 需在 Oracle 端 KILL SESSION
 
 场景 3：任务堆积（PUSH_STATUS=0 很多）
-  → 检查 TCP 服务器: nc -zv 192.168.88.89 11982
+  → 检查 TCP 服务器: nc -zv 192.168. .  11982
   → 检查内存队列: grep "剩余容量" 日志
   → 检查发送: grep "发送成功|发送失败" 日志
 
 场景 4：TCP 发送频繁失败
-  → 检查 TCP 端口: nc -zv 192.168.88.89 11982
+  → 检查 TCP 端口: nc -zv 192.168. .  11982
   → 查看失败任务: cat /opt/esop/logs/$(date +%F)/failed_tasks.log
   → 检查网络: ping 192.168.88.89
 
@@ -134,7 +134,7 @@ esopkill       强制杀死（不等待，数据库连接可能残留，慎用�
 
 TCP 发送：
   ss -tn | grep 11982   查看 TCP 发送连接
-  nc -zv 192.168.88.89 11982   测试可达性
+  nc -zv 192.168. .  11982   测试可达性
 
 日志：
   tail -f /opt/esop/logs/$(date +%F)/log_1.log
