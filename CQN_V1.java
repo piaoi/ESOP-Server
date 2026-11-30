@@ -6,9 +6,9 @@ import java.io.OutputStream;
 public class CQN_V1 {
 
     // ===== 数据库配置 =====
-    private static final String DB_URL = "jdbc:oracle:thin:@192.168.88.5:1521/orcl";
-    private static final String DB_USER = "test1";
-    private static final String DB_PASSWORD = "test1";
+    private static final String DB_URL = "jdbc:oracle:thin:@192.168. . :1521/orcl";
+    private static final String DB_USER = " ";
+    private static final String DB_PASSWORD = " ";
 
     // ===== TCP配置 =====
     private static final String TCP_HOST = "172.29.240.1";
