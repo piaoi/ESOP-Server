@@ -818,10 +818,10 @@ public class CQN_V12 {
             }
 
             // 读取配置，带默认值兜底
-            DB_URL = get(props, "db.url", "jdbc:oracle:thin:@192.168.88.12:1521/orcl");
-            DB_USER = get(props, "db.user", "ESOP");
-            DB_PASSWORD = get(props, "db.password", "ESOP");
-            SCHEMA = get(props, "db.schema", "TEST");
+            DB_URL = get(props, "db.url", "jdbc:oracle:thin:@192.168. . : /orcl");
+            DB_USER = get(props, "db.user", " ");
+            DB_PASSWORD = get(props, "db.password", " ");
+            SCHEMA = get(props, "db.schema", " ");
             DB_POOL_SIZE = getInt(props, "db.pool.size", 5);
             DB_WORKER_COUNT = getInt(props, "db.worker.count", 1);
             DB_FETCH_SIZE = getInt(props, "db.fetch.size", 50);
