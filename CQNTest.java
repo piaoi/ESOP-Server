@@ -9,7 +9,7 @@ public class CQNTest {
 
     public static void main(String[] args) throws Exception {
 
-        String url = "jdbc:oracle:thin:@192.168.88.5:1521/orcl";
+        String url = "jdbc:oracle:thin:@192.168.    :1521/orcl";
         String user = "test1";
         String password = "test1";
 
