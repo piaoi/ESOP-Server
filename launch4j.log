@@ -1,0 +1,21 @@
+
+
+Version:	3.50
+CmdLine:	D:\Desktop\ESOP\ESOP.exe --l4j-debug
+JNI:		No
+WOW64:		Yes
+Working dir:	D:\Desktop\ESOP\.
+Requires JDK:	Yes
+Requires 64-Bit: No
+Java min ver:	1.008.000
+Java max ver:	
+Substitute:	JAVA_HOME = C:\Program Files\Java\jdk-1.8
+Substitute:	PATH = C:\Users\GSB-IT\AppData\Local\Programs\Python\Python310;C:\Program Files (x86)\Common Files\Oracle\Java\java8path;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;D:\app\client\GSB-IT\product\19.0.0\client_1;D:\app\client\GSB-IT\product\19.0.0\client_1\bin;C:\MentorGraphics\9.5PADS\MGC_HOME.ixn\bin;C:\MentorGraphics\9.5PADS\MGC_HOME.ixn\lib;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\Program Files (x86)\Microsoft SQL Server\100\Tools\Binn\;C:\Program Files\Microsoft SQL Server\100\Tools\Binn\;C:\Program Files\Microsoft SQL Server\100\DTS\Binn\;C:\Program Files (x86)\Microsoft SQL Server\100\Tools\Binn\VSShell\Common7\IDE\;C:\Program Files (x86)\Microsoft Visual Studio 9.0\Common7\IDE\PrivateAssemblies\;C:\Program Files (x86)\Microsoft SQL Server\100\DTS\Binn\;C:\Program Files\Java\jdk-1.8\bin;D:\Program Files (x86)\NetSarang\Xshell 8\;C:\Program Files\Docker\Docker\resources\bin;D:\Program Files\Git\cmd;D:\Program Files\nodejs\;D:\Program Files\Microsoft VS Code\bin;C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\;C:\Users\GSB-IT\AppData\Local\Programs\Python\Python310\Scripts\;C:\Users\GSB-IT\AppData\Local\Programs\Python\Python310\;C:\Users\GSB-IT\AppData\Local\Microsoft\WindowsApps;D:\Program Files (x86)\Nmap;D:\Program Files\JetBrains\IntelliJ IDEA Community Edition 2024.3.1.1\bin;C:\Users\GSB-IT\AppData\Roaming\npm;C:\Program Files\Java\jdk-1.8\bin
+JRE paths:	C:\Program Files\Java\jdk-1.8;C:\Users\GSB-IT\AppData\Local\Programs\Python\Python310;C:\Program Files (x86)\Common Files\Oracle\Java\java8path;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;D:\app\client\GSB-IT\product\19.0.0\client_1;D:\app\client\GSB-IT\product\19.0.0\client_1\bin;C:\MentorGraphics\9.5PADS\MGC_HOME.ixn\bin;C:\MentorGraphics\9.5PADS\MGC_HOME.ixn\lib;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\Program Files (x86)\Microsoft SQL Server\100\Tools\Binn\;C:\Program Files\Microsoft SQL Server\100\Tools\Binn\;C:\Program Files\Microsoft SQL Server\100\DTS\Binn\;C:\Program Files (x86)\Microsoft SQL Server\100\Tools\Binn\VSShell\Common7\IDE\;C:\Program Files (x86)\Microsoft Visual Studio 9.0\Common7\IDE\PrivateAssemblies\;C:\Program Files (x86)\Microsoft SQL Server\100\DTS\Binn\;C:\Program Files\Java\jdk-1.8\bin;D:\Program Files (x86)\NetSarang\Xshell 8\;C:\Program Files\Docker\Docker\resources\bin;D:\Program Files\Git\cmd;D:\Program Files\nodejs\;D:\Program Files\Microsoft VS Code\bin;C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\;C:\Users\GSB-IT\AppData\Local\Programs\Python\Python310\Scripts\;C:\Users\GSB-IT\AppData\Local\Programs\Python\Python310\;C:\Users\GSB-IT\AppData\Local\Microsoft\WindowsApps;D:\Program Files (x86)\Nmap;D:\Program Files\JetBrains\IntelliJ IDEA Community Edition 2024.3.1.1\bin;C:\Users\GSB-IT\AppData\Roaming\npm;C:\Program Files\Java\jdk-1.8\bin
+Check launcher:	C:\Program Files\Java\jdk-1.8\bin\javaw.exe (OK)
+Check javac:	C:\Program Files\Java\jdk-1.8\bin\javac.exe (OK)
+Version string: 1.008.000_441 / 64-Bit (OK)
+Launcher:	C:\Program Files\Java\jdk-1.8\bin\javaw.exe
+Launcher args:	-Dfile.encoding=UTF-8 -jar "D:\Desktop\ESOP\ESOP.exe"
+Args length:	53/32768 chars
+Exit code:	0

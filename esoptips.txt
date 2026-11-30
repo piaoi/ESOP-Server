@@ -1,0 +1,149 @@
+╔══════════════════════════════════════════════════════╗
+║           ESOP 运维速查手册                          ║
+╚══════════════════════════════════════════════════════╝
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+一、服务管理
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+赋权
+sudo chmod 755 /opt/esop/esop.sh
+sudo chmod -R 755 /opt/esop
+sudo chown -R root:root /opt/esop
+
+esopstart      启动服务（后台运行，PID 写入 /opt/esop/esop.pid）
+esopstop       停止服务（先 SIGTERM 等 5s → Java 释放连接池 → 必要时 SIGKILL）
+esoprestart    重启服务
+esopstatus     查看运行状态
+esopkill       强制杀死（不等待，数据库连接可能残留，慎用）
+
+手动启动：
+  nohup java -Xms256m -Xmx512m -Dfile.encoding=UTF-8 \
+    -jar /opt/esop/ESOP.jar > /dev/null 2>&1 &
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+二、数据库连接检查（Oracle 1521）
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ss -tn | grep 1521                          查看所有 Oracle 连接
+  ss -tn | grep 1521 | grep ESTAB             查看已建立的连接
+  ss -tn | grep 1521 | wc -l                  统计连接数
+
+  # 查 ESOP 进程持有的 Oracle 连接
+  PID=$(pgrep -f "ESOP.jar") && ss -tnp | grep "$PID" | grep 1521
+
+  # Oracle 端查询（需 SQL 客户端）
+  SELECT COUNT(1) FROM V$SESSION WHERE PROGRAM LIKE '%ESOP%';
+  SELECT SID, SERIAL#, STATUS, PROGRAM FROM V$SESSION WHERE PROGRAM LIKE '%ESOP%';
+
+  # 日志中查看连接池状态
+  grep "连接池" /opt/esop/logs/$(date +%F)/log_*.log
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+三、TCP 发送状态（11982）
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ss -tn | grep 11982                        查看 TCP 发送连接
+  nc -zv 192.168.88.89 11982                 测试 TCP 目标是否可达
+  tail -f /opt/esop/logs/$(date +%F)/log_1.log | grep "发送"    跟踪发送日志
+
+  # MO_QUEUE 状态查询（需 SQL 客户端）
+  SELECT PUSH_STATUS, COUNT(1) FROM TEST1.MO_QUEUE GROUP BY PUSH_STATUS;
+    0 = 待处理
+    1 = 发送成功
+    2 = 处理中（DB 线程正在抓取）
+    3 = 失败终态（需人工介入处理）
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+四、日志查看
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  目录结构 /opt/esop/logs/
+    └── yyyy-MM-dd/
+        ├── log_1.log          主日志（10MB 自动滚动）
+        ├── log_2.log
+        └── failed_tasks.log   发送失败的任务记录
+
+  tail -f /opt/esop/logs/$(date +%F)/log_1.log           实时跟踪日志
+  cat /opt/esop/logs/$(date +%F)/log_*.log               查看今天全部
+  grep "ERROR" /opt/esop/logs/$(date +%F)/log_*.log      只看错误
+  grep "连接池" /opt/esop/logs/$(date +%F)/log_*.log     连接池状态
+  grep "发送成功|发送失败" /opt/esop/logs/$(date +%F)/log_*.log  发送情况
+  cat /opt/esop/logs/$(date +%F)/failed_tasks.log        失败任务
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+五、进程管理
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ps aux | grep ESOP                       查 ESOP 进程
+  pgrep -f "ESOP.jar"                      查 PID
+  top -p $(pgrep -f "ESOP.jar")            查看资源占用
+  ss -tnp | grep $(pgrep -f "ESOP.jar")    查看进程的 TCP 连接
+  lsof -p $(pgrep -f "ESOP.jar") -i        查看进程的详细连接
+  ps -T -p $(pgrep -f "ESOP.jar") | wc -l  查看线程数
+
+  CQN_V10 线程结构：
+    main 线程（主入口，启动各模块）
+    TcpSender 线程（TCP 发送）
+    pool-1-thread-1（DB 抓取线程）
+    db-pool-shutdown-hook（停机钩子，释放连接池）
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+六、故障排查
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+场景 1：服务启动失败
+  → 查看日志: tail -50 /opt/esop/logs/$(date +%F)/log_1.log
+  → 检查 Oracle: nc -zv 192.168.88.5 1521
+  → 检查 JAR: ls -l /opt/esop/ESOP.jar
+
+场景 2：数据库连接占满
+  → 查连接数: ss -tn | grep 1521 | wc -l
+  → 用 esopstop 正常停止（SIGTERM 释放连接池）
+  → 已无进程但连接残留 → 需在 Oracle 端 KILL SESSION
+
+场景 3：任务堆积（PUSH_STATUS=0 很多）
+  → 检查 TCP 服务器: nc -zv 192.168.88.89 11982
+  → 检查内存队列: grep "剩余容量" 日志
+  → 检查发送: grep "发送成功|发送失败" 日志
+
+场景 4：TCP 发送频繁失败
+  → 检查 TCP 端口: nc -zv 192.168.88.89 11982
+  → 查看失败任务: cat /opt/esop/logs/$(date +%F)/failed_tasks.log
+  → 检查网络: ping 192.168.88.89
+
+场景 5：日志磁盘写满
+  → 查看日志占用: du -sh /opt/esop/logs/
+  → 清理旧日志: rm -rf /opt/esop/logs/2025-*
+  → 自动保留策略（crontab每周清理30天前的日志）:
+     crontab -e 添加:
+     0 3 * * 0 find /opt/esop/logs/ -maxdepth 1 -type d -mtime +30 -exec rm -rf {} \;
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+七、常用命令速查
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+服务管理：
+  esopstart             启动
+  esopstop              优雅停止（推荐）
+  esopkill              强制杀死
+  esopstatus            查看状态
+  esoprestart           重启
+
+数据库：
+  ss -tn | grep 1521    查看 Oracle 连接
+
+TCP 发送：
+  ss -tn | grep 11982   查看 TCP 发送连接
+  nc -zv 192.168.88.89 11982   测试可达性
+
+日志：
+  tail -f /opt/esop/logs/$(date +%F)/log_1.log
+
+进程：
+  ps aux | grep ESOP
+  pgrep -f "ESOP.jar"
+
+端口检查：
+  ss -tnl               查看所有监听端口
+  ss -tn                查看所有 TCP 连接
+  ss -s                 查看 TCP 统计摘要
